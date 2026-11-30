@@ -4,10 +4,10 @@
 
 <br/>
 
-[![Release](https://img.shields.io/github/v/release/Taka-source14/VideoDownloadManager?style=for-the-badge&color=00B4FF&label=Son+Sürüm)](https://github.com/Taka-source14/VideoDownloadManager/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Taka-source14/VideoDownloadManager/total?style=for-the-badge&color=00cc66&label=İndirme)](https://github.com/Taka-source14/VideoDownloadManager/releases)
-[![License](https://img.shields.io/github/license/Taka-source14/VideoDownloadManager?style=for-the-badge&color=yellow)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/Taka-source14/VideoDownloadManager/releases/latest)
+[![Release](https://img.shields.io/github/v/release/studentclaude/videodownloadmanager?style=for-the-badge&color=00B4FF&label=Son+Sürüm)](https://github.com/studentclaude/videodownloadmanager/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/studentclaude/videodownloadmanager/total?style=for-the-badge&color=00cc66&label=İndirme)](https://github.com/studentclaude/videodownloadmanager/releases)
+[![License](https://img.shields.io/github/license/studentclaude/videodownloadmanager?style=for-the-badge&color=yellow)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows)](https://github.com/studentclaude/videodownloadmanager/releases/latest)
 
 <br/>
 
@@ -48,9 +48,11 @@ node download.js
 
 <div align="center">
 
-[**📥 altayvideo.exe İndir (Son Sürüm)**](https://github.com/Taka-source14/VideoDownloadManager/releases/latest)
+[**📥 altayvideo.exe İndir (Son Sürüm)**](https://github.com/studentclaude/videodownloadmanager/releases/latest)
 
 </div>
+
+> Bu repoda henüz yayınlanmış bir `.exe` sürümü yoksa bağlantı boş açılır; o durumda yukarıdaki **Node.js ile çalıştırma** yöntemini kullanın veya `npm run build` ile kendiniz derleyin.
 
 1. Yukarıdaki bağlantıdan `altayvideo.exe` dosyasını indirin
 2. İstediğiniz bir klasöre koyun
@@ -190,6 +192,6 @@ Copyright (c) 2026 Taka-source14 / Altai Squad
 
 **Altai Squad tarafından ❤️ ile yapıldı**
 
-[⭐ Star](https://github.com/Taka-source14/VideoDownloadManager) · [🐛 Sorun Bildir](https://github.com/Taka-source14/VideoDownloadManager/issues) · [📥 İndir](https://github.com/Taka-source14/VideoDownloadManager/releases/latest)
+[⭐ Star](https://github.com/studentclaude/videodownloadmanager) · [🐛 Sorun Bildir](https://github.com/studentclaude/videodownloadmanager/issues) · [📥 İndir](https://github.com/studentclaude/videodownloadmanager/releases/latest)
 
 </div>
