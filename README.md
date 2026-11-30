@@ -22,7 +22,29 @@ tamamen bağımsız (standalone) Windows CLI uygulaması.**
 
 ## ⚡ Hızlı Başlangıç
 
-### 1. İndir
+### Önerilen: Node.js ile çalıştırma
+
+Gereksinim: [Node.js 22 veya üzeri](https://nodejs.org/) (YouTube için yt-dlp'nin JavaScript doğrulamalarını bu Node çözer).
+
+```bash
+git clone https://github.com/studentclaude/videodownloadmanager.git
+```
+
+```bash
+cd videodownloadmanager
+```
+
+```bash
+npm install
+```
+
+```bash
+node download.js
+```
+
+İlk indirmede yt-dlp yoksa program **onayınızı sorar**, resmî `yt-dlp/yt-dlp` GitHub sürümünü indirir ve SHA-256 ile doğrular. Program kendi kendine hiçbir şeyi güncellemez; güncelleme yalnızca menüdeki **6) yt-dlp Güncelle** veya hata sonrası onayınızla yapılır.
+
+### Alternatif: Hazır .exe
 
 <div align="center">
 
@@ -34,8 +56,10 @@ tamamen bağımsız (standalone) Windows CLI uygulaması.**
 2. İstediğiniz bir klasöre koyun
 3. Çift tıklayın — başka bir şey gerekmez
 
-> **Not:** Windows Defender "bilinmeyen yayıncı" uyarısı verebilir → "Yine de çalıştır" deyin.  
-> Bu, tüm `pkg` ile derlenmiş uygulamalarda normaldir. Kaynak kodu bu repoda tam olarak mevcuttur.
+> **Güvenlik notu:** İmzasız `.exe` dosyaları için Windows SmartScreen/Defender uyarı verebilir. Uyarıyı **körü körüne geçmeyin**:
+> yalnızca bu reponun Releases sayfasından indirdiğiniz dosyayı çalıştırın, dosyayı Defender ile taratın ve mümkünse
+> `Get-FileHash altayvideo.exe -Algorithm SHA256` çıktısını sürüm notlarındaki özetle karşılaştırın. Emin değilseniz
+> kaynak koddan `node download.js` ile çalıştırın. Defender bir dosyayı **zararlı** olarak işaretlerse çalıştırmayın.
 
 ---
 
@@ -82,7 +106,7 @@ tamamen bağımsız (standalone) Windows CLI uygulaması.**
 | 📁 **Konum Seçimi** | Program yanı · Masaüstü · İndirilenler · Özel klasör |
 | 🚀 **Canlı İlerleme** | `İndiriliyor: 73.4%  ⚡ 4.2MiB/s  ⏱ ETA 00:18` |
 | 🔧 **Codec Uyumu** | MP4→H.264+AAC · WebM→VP9+Opus · MKV→Her codec |
-| 🧹 **Temiz Kaldırma** | Tek menüden tam uninstall — bilgisayarda iz bırakmaz |
+| 🧹 **Güvenli Kaldırma** | Yalnızca programın araç dosyalarını siler — indirdiğiniz videolara dokunmaz |
 | 📦 **Standalone** | Node.js, Python, ffmpeg kurulumu **gerekmez** |
 
 
@@ -94,7 +118,7 @@ altayvideo.exe başlar
         ▼
 yardimci-araclar/ klasörü oluşturulur
 ffmpeg.exe + ffprobe.exe oraya kopyalanır
-yt-dlp.exe yoksa GitHub'dan otomatik indirilir
+yt-dlp yoksa onayınızla resmî GitHub sürümünden indirilir (SHA-256 doğrulamalı)
         │
         ▼
 Kullanıcı menüsü → URL gir → Format + Kalite seç
@@ -136,7 +160,10 @@ Seçilen klasöre .mp4 / .webm / .mkv kaydedilir
 ## ❓ Sık Sorulan Sorular
 
 **Windows Defender uyarı veriyor, virüs mü?**  
-Hayır. `pkg` ile derlenen tüm Node.js uygulamaları bu uyarıyı alır çünkü Node.js runtime'ı exe'ye gömülü gelir ve imzalanmamıştır. Tüm kaynak kodu bu repoda açık olarak mevcuttur, inceleyebilirsiniz.
+`pkg` ile derlenen Node.js uygulamaları imzasız olduğu için sık sık uyarı alır; bu tek başına dosyanın güvenli olduğunu **kanıtlamaz**. Dosyayı yalnızca resmî Releases sayfasından alın, taratın ve SHA-256 özetini karşılaştırın. Şüphedeyseniz `node download.js` ile kaynak koddan çalıştırın.
+
+**YouTube'da `HTTP Error 403: Forbidden` alıyorum?**  
+Genellikle iki neden birlikte görülür: (1) yt-dlp eski — YouTube değişikliklerine karşı yeni sürümler gerekir (ör. `android_vr` istemcisindeki 403 sorunu 2026.08.19 sürümünde giderildi); (2) JavaScript çalışma zamanı yok — yt-dlp 2025.11.12'den beri YouTube için Deno veya Node.js 22+ ister ve Node'u yalnızca açıkça etkinleştirilirse kullanır. Bu durumda yalnızca kısıtlı formatlar (ör. format 18) kalır. Program artık Node 22+ ile çalıştırıldığında Node'u otomatik olarak yt-dlp'ye verir. Çözüm: menüden **6) yt-dlp Güncelle**, ardından tekrar deneyin.
 
 **Neden 200MB?**  
 Node.js runtime (~90MB) + ffmpeg (~120MB) + uygulama kodu exe içinde gömülüdür. Kullanıcı bilgisayarına ek kurulum gerekmez.
@@ -145,7 +172,7 @@ Node.js runtime (~90MB) + ffmpeg (~120MB) + uygulama kodu exe içinde gömülüd
 Üye-yalnızca (members-only) veya özel içerikler indirilemez. Herkese açık playlist'lerde sorun yaşanmamalıdır.
 
 **yt-dlp neden ayrı bir dosya?**  
-yt-dlp çok sık güncelleniyor (YouTube API değişiklikleri). Ayrı tutularak `.exe`'yi yeniden derlemeden güncellenebilir.
+yt-dlp çok sık güncelleniyor (YouTube API değişiklikleri). Ayrı tutularak `.exe`'yi yeniden derlemeden, menüdeki doğrulamalı güncelleme ile yenilenebilir. Program `yardimci-araclar/altay-manifest.json` içinde kurulu yt-dlp'nin SHA-256 özetini tutar ve dosya dışarıdan değiştirilirse uyarır.
 
 ---
 

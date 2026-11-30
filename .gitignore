@@ -1,16 +1,16 @@
-# ─── Bağımlılıklar ───────────────────────────
+# â”€â”€â”€ BaÄŸÄ±mlÄ±lÄ±klar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 node_modules/
 
-# ─── Build çıktısı ───────────────────────────
+# â”€â”€â”€ Build Ã§Ä±ktÄ±sÄ± â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 dist/
 
-# ─── Binary araçlar (indirilen / büyük dosyalar) ─
+# â”€â”€â”€ Binary araÃ§lar (indirilen / bÃ¼yÃ¼k dosyalar) â”€
 yt-dlp.exe
 yardimci-araclar/
 ffmpeg.exe
 ffprobe.exe
 
-# ─── İndirilen videolar ───────────────────────
+# â”€â”€â”€ Ä°ndirilen videolar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 *.mp4
 *.webm
 *.mkv
@@ -21,21 +21,21 @@ ffprobe.exe
 *.ts
 *.part
 
-# ─── npm lock (opsiyonel, tercihe göre kaldırılabilir) ─
+# â”€â”€â”€ npm lock (opsiyonel, tercihe gÃ¶re kaldÄ±rÄ±labilir) â”€
 # package-lock.json
 
-# ─── İşletim sistemi dosyaları ───────────────
+# â”€â”€â”€ Ä°ÅŸletim sistemi dosyalarÄ± â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# ─── IDE / Editor ────────────────────────────
+# â”€â”€â”€ IDE / Editor â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 .vscode/
 .idea/
 *.suo
 *.user
 
-# Derleme yard�mc�s� (lokal kullan�m i�in)
+# Derleme yardımcısı (lokal kullanım için)
 build.bat
 
 # npm lock (lokal)
