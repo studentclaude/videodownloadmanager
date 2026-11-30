@@ -504,10 +504,11 @@ async function mainMenu() {
     console.log(`  ${C.blue}${C.bright}3)${C.reset}  🔍  Video Bilgisi Göster`);
     console.log(`  ${C.yellow}${C.bright}4)${C.reset}  🧹  Sistem Temizliği (Uninstall)`);
     console.log(`  ${C.red}${C.bright}5)${C.reset}  🚪  Çıkış`);
-    console.log(`  ${C.magenta}${C.bright}6)${C.reset}  🔄  yt-dlp Güncelle ${C.dim}(doğrulamalı)${C.reset}\n`);
+    console.log(`  ${C.magenta}${C.bright}6)${C.reset}  🔄  yt-dlp Güncelle ${C.dim}(doğrulamalı)${C.reset}`);
+    console.log(`  ${C.green}${C.bright}7)${C.reset}  🎵  Müzik İndir ${C.dim}(MP3 / M4A / Opus)${C.reset}\n`);
     console.log(hr());
 
-    const choice = (await ask(`\n  ${C.cyan}Seçiminiz (1-6): ${C.reset}`)).trim();
+    const choice = (await ask(`\n  ${C.cyan}Seçiminiz (1-7): ${C.reset}`)).trim();
 
     if (choice === '1') await videoDownloadFlow(false);
     else if (choice === '2') await videoDownloadFlow(true);
@@ -518,6 +519,7 @@ async function mainMenu() {
         await installYtDlpVerified({ askConsent: true });
         await ask(`\n  ${C.cyan}Ana menüye dönmek için Enter'a basın... ${C.reset}`);
     }
+    else if (choice === '7') await musicDownloadFlow();
     else {
         console.log(`\n  ${C.red}⚠  Geçersiz seçim. Tekrar deneyin.${C.reset}`);
         await sleep(1200);
@@ -639,6 +641,61 @@ async function videoDownloadFlow(isPlaylist) {
     await sleep(4000);
 }
 
+// ─────────────────────────────────────────────
+//  MÜZİK İNDİRME
+// ─────────────────────────────────────────────
+// Ses akışı indirilir. Kaynak codec seçilen formatla aynıysa dönüştürme yapılmaz
+// (M4A/Opus/Orijinal); MP3 için dönüştürme zorunludur (kaynak hiçbir platformda MP3 değil).
+async function selectAudioFormat() {
+    console.log(`\n  ${C.bright}Müzik Formatı Seçin:${C.reset}`);
+    console.log(`  ${C.green}1)${C.reset}  MP3  ${C.dim}(Her cihaz ve araçta çalışır, önerilen)${C.reset}`);
+    console.log(`  ${C.cyan}2)${C.reset}  M4A  ${C.dim}(AAC, telefon/Apple uyumlu; YouTube'da çoğunlukla dönüştürmesiz)${C.reset}`);
+    console.log(`  ${C.blue}3)${C.reset}  Opus ${C.dim}(Küçük boyut, yüksek kalite; YouTube'da dönüştürmesiz)${C.reset}`);
+    console.log(`  ${C.magenta}4)${C.reset}  Orijinal ${C.dim}(Kaynak ne ise o, hiç dönüştürme yok)${C.reset}`);
+    const fChoice = (await ask(`\n  ${C.cyan}Format (1-4) [Varsayılan: 1]: ${C.reset}`)).trim();
+    const format = { '1': 'mp3', '2': 'm4a', '3': 'opus', '4': 'best' }[fChoice] || 'mp3';
+
+    let quality = '0';   // dönüştürme gerekirse en iyi VBR kalite
+    if (format === 'mp3') {
+        console.log(`\n  ${C.bright}MP3 Kalitesi:${C.reset}`);
+        console.log(`  ${C.green}1)${C.reset}  320 kbps ${C.dim}(En yüksek)${C.reset}`);
+        console.log(`  ${C.yellow}2)${C.reset}  192 kbps ${C.dim}(Önerilen)${C.reset}`);
+        console.log(`  ${C.cyan}3)${C.reset}  128 kbps ${C.dim}(Küçük dosya)${C.reset}`);
+        const qChoice = (await ask(`\n  ${C.cyan}Kalite (1-3) [Varsayılan: 2]: ${C.reset}`)).trim();
+        quality = { '1': '320K', '2': '192K', '3': '128K' }[qChoice] || '192K';
+    }
+    return { format, quality };
+}
+
+function audioArgs({ format, quality }) {
+    const formatPref = {
+        m4a: 'ba[ext=m4a]/ba/b',
+        opus: 'ba[acodec=opus]/ba/b',
+    }[format] || 'ba/b';
+    const args = ['-f', formatPref, '-x', '--audio-format', format, '--embed-metadata'];
+    if (format !== 'best') args.push('--audio-quality', quality);
+    // Kapak görseli: MP3 ve M4A'da ffmpeg ile güvenilir şekilde gömülür
+    if (format === 'mp3' || format === 'm4a') args.push('--embed-thumbnail', '--convert-thumbnails', 'jpg');
+    return args;
+}
+
+async function musicDownloadFlow() {
+    printHeader();
+    console.log(`  ${C.bright}${C.cyan}--- Müzik İndirme Paneli ---${C.reset}\n`);
+
+    const url = await askUrl();
+    if (!url) return;
+    console.log(`\n  ${C.green}✅ Platform tespit edildi: ${C.bright}${detectPlatform(url)}${C.reset}`);
+
+    const isPlaylist = await confirm(`\n  ${C.cyan}Playlist / albümün tamamı indirilsin mi? (e/h) [h]: ${C.reset}`);
+    const audio = await selectAudioFormat();
+    const outputDir = await selectOutputDir();
+
+    await runDownload({ url, container: audio.format, height: null, outputDir, isPlaylist, audio });
+    console.log(`\n  ${C.blue}Ana menüye dönülüyor... (4 sn)${C.reset}`);
+    await sleep(4000);
+}
+
 // yt-dlp'nin --progress-template çıktısı: ALTAYPROG|yüzde|hız|kalan süre
 function formatProgress(line) {
     if (line.startsWith('ALTAYPROG|')) {
@@ -647,7 +704,7 @@ function formatProgress(line) {
         const et = eta && !/^(NA|Unknown)/i.test(eta) ? `  ${C.blue}⏱  ETA ${eta}${C.reset}` : '';
         return `\r  ${C.cyan}🚀 İndiriliyor: ${C.bright}${pct.padStart(6)}${C.reset}${sp}${et}      `;
     }
-    if (/^\[(Merger|ffmpeg|VideoRemuxer|FixupM3u8|FixupM4a)\]/i.test(line)) {
+    if (/^\[(Merger|ffmpeg|VideoRemuxer|FixupM3u8|FixupM4a|ExtractAudio|EmbedThumbnail|Metadata)\]/i.test(line)) {
         return `\r  ${C.magenta}⚙  Dönüştürülüyor...${C.reset}                               `;
     }
     return null;
@@ -693,7 +750,7 @@ function cleanupPartials(destinations, finishedFiles) {
     return removed;
 }
 
-async function runDownload({ url, container, height, outputDir, isPlaylist, retried = false }) {
+async function runDownload({ url, container, height, outputDir, isPlaylist, audio = null, retried = false }) {
     const ytDlpPath = await ensureYtDlp();
     if (!ytDlpPath) return;
     await getBinaryPath(FFMPEG_LOCAL, ffmpegStatic);
@@ -711,8 +768,7 @@ async function runDownload({ url, container, height, outputDir, isPlaylist, retr
         '--print', 'after_move:ALTAYFILE|%(filepath)s',
         '-o', outputTemplate,
         '--ffmpeg-location', BIN_DIR,
-        '-f', buildFormatString(height, container),
-        ...containerArgs(container),
+        ...(audio ? audioArgs(audio) : ['-f', buildFormatString(height, container), ...containerArgs(container)]),
         '--no-mtime',
         '--windows-filenames',
         '--retries', '5',
@@ -809,7 +865,7 @@ async function runDownload({ url, container, height, outputDir, isPlaylist, retr
         const files = [...state.finished];
         console.log(`  ${C.green}${C.bright}✅ BAŞARILI! ${files.length > 1 ? files.length + ' video' : 'Video'} '${outputDir}' klasörüne kaydedildi.${C.reset}`);
         if (files.length === 1) console.log(`  ${C.dim}${path.basename(files[0])}${C.reset}`);
-        const wrongExt = files.filter(f => path.extname(f).slice(1).toLowerCase() !== container);
+        const wrongExt = (audio && audio.format === 'best') ? [] : files.filter(f => path.extname(f).slice(1).toLowerCase() !== container);
         if (wrongExt.length) state.notices.push(`${wrongExt.length} dosya codec uyumu nedeniyle ${container.toUpperCase()} yerine ${path.extname(wrongExt[0]).slice(1).toUpperCase()} olarak kaydedildi.`);
         [...new Set(state.notices)].forEach(n => console.log(`  ${C.yellow}ℹ  ${n}${C.reset}`));
         return;
@@ -839,7 +895,7 @@ async function runDownload({ url, container, height, outputDir, isPlaylist, retr
         if (await confirm(`\n  ${C.yellow}yt-dlp güncellemesi kontrol edilip tekrar denensin mi? (e/h): ${C.reset}`)) {
             const ok = await installYtDlpVerified({ askConsent: false });
             if (ok === true) {
-                await runDownload({ url, container, height, outputDir, isPlaylist, retried: true });
+                await runDownload({ url, container, height, outputDir, isPlaylist, audio, retried: true });
             }
         }
     }
@@ -1031,5 +1087,5 @@ if (require.main === module) {
 module.exports = {
     validateUrl, normalizeOutputDir, escapeTemplate, buildFormatString, containerArgs,
     parseSha256Sums, diagnose, detectPlatform, formatProgress, formatDuration, isKnownBinFile,
-    cleanupPartials, jsRuntimeArgs,
+    cleanupPartials, jsRuntimeArgs, audioArgs,
 };

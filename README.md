@@ -9,6 +9,7 @@ YouTube, TikTok, Instagram, Twitter/X ve [yt-dlp'nin desteklediği 1000+ siteden
 ## Özellikler
 
 - **Tekli video ve playlist** indirme
+- **Müzik indirme:** MP3 (320/192/128 kbps), M4A, Opus veya orijinal ses; başlık/sanatçı bilgisi ve kapak görseli dosyaya eklenir
 - **Video bilgisi:** başlık, kanal, süre, izlenme ve mevcut kaliteler
 - **Format:** MP4 (H.264 + AAC öncelikli), WebM, MKV
 - **Kalite:** 360p · 480p · 720p · 1080p · 1440p · 2160p · En iyi. Seçilen kalite üst sınırdır; farklı kalite indirilirse bildirilir.
@@ -49,6 +50,7 @@ node download.js
   4)  🧹  Sistem Temizliği (Uninstall)
   5)  🚪  Çıkış
   6)  🔄  yt-dlp Güncelle (doğrulamalı)
+  7)  🎵  Müzik İndir (MP3 / M4A / Opus)
 ```
 
 ## Windows .exe derleme (isteğe bağlı)
